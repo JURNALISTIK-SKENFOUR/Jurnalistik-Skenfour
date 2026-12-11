@@ -16,20 +16,25 @@ function normalizeUserProfile(uid, email, rawData = {}) {
     ...rawData,
     uid,
     email,
-    role: String(rawRole).toLowerCase(),
+    role: String(rawRole).trim().toLowerCase(),
   };
 }
 
 async function fetchUserProfileSafe(uid) {
   const ref = doc(db, COLLECTIONS.users, uid);
-  try {
-    return await getDoc(ref);
-  } catch {
+  for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
-      return await getDocFromCache(ref);
+      return await getDoc(ref);
     } catch {
-      return null;
+      if (attempt === 0) {
+        await new Promise((r) => setTimeout(r, 400));
+      }
     }
+  }
+  try {
+    return await getDocFromCache(ref);
+  } catch {
+    return null;
   }
 }
 
