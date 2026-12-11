@@ -12,7 +12,7 @@ export async function loginUser(email, password) {
   if (!uid) {
     throw new Error("UID akun tidak ditemukan setelah login.");
   }
-  const snap = await getDoc(doc(db, COLLECTIONS.USERS, uid));
+  const snap = await getDoc(doc(db, COLLECTIONS.users, uid));
   if (!snap.exists()) {
     throw new Error("Role akun belum terdaftar pada koleksi users di Firestore.");
   }
@@ -30,7 +30,7 @@ export function observeAuth(callback) {
       callback(null);
       return;
     }
-    const snap = await getDoc(doc(db, COLLECTIONS.USERS, uid));
+    const snap = await getDoc(doc(db, COLLECTIONS.users, uid));
     callback(snap.exists() ? { uid, email: user.email, ...snap.data() } : null);
   });
 }

@@ -25,9 +25,9 @@ function escapeHTML(str = "") {
 async function loadPublicData() {
   try {
     [allNews, allGalleries, allDrive] = await Promise.all([
-      getCollectionDocs(COLLECTIONS.NEWS).catch(() => []),
-      getCollectionDocs(COLLECTIONS.GALLERIES).catch(() => []),
-      getCollectionDocs(COLLECTIONS.DRIVE_LINKS).catch(() => [])
+      getCollectionDocs(COLLECTIONS.news).catch(() => []),
+      getCollectionDocs(COLLECTIONS.galleries).catch(() => []),
+      getCollectionDocs(COLLECTIONS.driveLinks).catch(() => [])
     ]);
   } catch (err) {
     console.error(err);
@@ -151,7 +151,7 @@ async function loadInternalDashboard(user) {
 
 async function renderRecruitmentAdmin() {
   const box = document.getElementById("recruitmentList");
-  const items = await getCollectionDocs(COLLECTIONS.RECRUITMENT).catch(() => []);
+  const items = await getCollectionDocs(COLLECTIONS.recruitment).catch(() => []);
   if (!items.length) {
     box.innerHTML = `<p>Belum ada pendaftar.</p>`;
     return;
@@ -177,14 +177,14 @@ async function renderRecruitmentAdmin() {
 
   box.querySelectorAll("[data-approve]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      await updateItem(COLLECTIONS.RECRUITMENT, btn.dataset.approve, { status: "Diterima" });
+      await updateItem(COLLECTIONS.recruitment, btn.dataset.approve, { status: "Diterima" });
       await renderRecruitmentAdmin();
     });
   });
 
   box.querySelectorAll("[data-delete-rec]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      await deleteItem(COLLECTIONS.RECRUITMENT, btn.dataset.deleteRec);
+      await deleteItem(COLLECTIONS.recruitment, btn.dataset.deleteRec);
       await renderRecruitmentAdmin();
     });
   });
@@ -193,9 +193,9 @@ async function renderRecruitmentAdmin() {
 async function renderInternalFeeds() {
   const feedBox = document.getElementById("internalFeeds");
   const [schedules, assignments, announcements] = await Promise.all([
-    getCollectionDocs(COLLECTIONS.SCHEDULES).catch(() => []),
-    getCollectionDocs(COLLECTIONS.ASSIGNMENTS).catch(() => []),
-    getCollectionDocs(COLLECTIONS.ANNOUNCEMENTS).catch(() => [])
+    getCollectionDocs(COLLECTIONS.schedules).catch(() => []),
+    getCollectionDocs(COLLECTIONS.assignments).catch(() => []),
+    getCollectionDocs(COLLECTIONS.announcements).catch(() => [])
   ]);
 
   feedBox.innerHTML = `

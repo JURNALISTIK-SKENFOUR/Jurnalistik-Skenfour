@@ -40,7 +40,7 @@ export async function addNewsItem(data, imageFile) {
     validateFile(imageFile, ["image/jpeg", "image/png", "image/webp"], 5);
     imageUrl = await uploadFile(imageFile, "news");
   }
-  return await addDoc(collection(db, COLLECTIONS.NEWS), {
+  return await addDoc(collection(db, COLLECTIONS.news), {
     ...data,
     imageUrl,
     createdAt: serverTimestamp()
@@ -53,7 +53,7 @@ export async function addRecruitmentItem(data, portfolioFile) {
     validateFile(portfolioFile, ["application/pdf", "image/jpeg", "image/png"], 10);
     portfolioUrl = await uploadFile(portfolioFile, "recruitment");
   }
-  return await addDoc(collection(db, COLLECTIONS.RECRUITMENT), {
+  return await addDoc(collection(db, COLLECTIONS.recruitment), {
     ...data,
     portfolioUrl,
     status: "Menunggu Verifikasi",
@@ -62,7 +62,7 @@ export async function addRecruitmentItem(data, portfolioFile) {
 }
 
 export async function addDriveItem(data) {
-  return await addDoc(collection(db, COLLECTIONS.DRIVE_LINKS), {
+  return await addDoc(collection(db, COLLECTIONS.driveLinks), {
     ...data,
     createdAt: serverTimestamp()
   });
