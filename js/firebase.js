@@ -4,12 +4,12 @@ import { getFirestore } from "https://www.gstatic.com/firebasejs/10.14.1/firebas
 import { getStorage } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
 const firebaseConfig = {
-  apiKey: "ISI_API_KEY_FIREBASE_ANDA",
-  authDomain: "ISI_PROJECT_ID.firebaseapp.com",
-  projectId: "ISI_PROJECT_ID",
-  storageBucket: "ISI_PROJECT_ID.appspot.com",
-  messagingSenderId: "ISI_SENDER_ID",
-  appId: "ISI_APP_ID"
+  apiKey: "AIzaSyB5ZhehjPJzazAAYpZXulrdKR8fej7pWRo",
+  authDomain: "jurnalistik-skenfour-82664.firebaseapp.com",
+  projectId: "jurnalistik-skenfour-82664",
+  storageBucket: "jurnalistik-skenfour-82664.firebasestorage.app",
+  messagingSenderId: "914564587200",
+  appId: "1:914564587200:web:1b931b3ad77e2bd4b9d725"
 };
 
 const app = initializeApp(firebaseConfig);

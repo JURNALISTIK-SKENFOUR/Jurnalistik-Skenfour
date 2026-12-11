@@ -2,7 +2,7 @@ import firebase_admin
 from firebase_admin import credentials, firestore, storage
 
 CRED_PATH = "py/serviceAccountKey.json"
-STORAGE_BUCKET = "ISI_PROJECT_ID.appspot.com"
+STORAGE_BUCKET = "jurnalistik-skenfour-82664.firebasestorage.app"
 
 if not firebase_admin._apps:
     cred = credentials.Certificate(CRED_PATH)
