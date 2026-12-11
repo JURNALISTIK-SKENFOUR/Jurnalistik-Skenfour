@@ -1,8 +1,11 @@
 import firebase_admin
-from firebase_admin import credentials, firestore, storage
+from firebase_admin import credentials, storage
+from google.cloud import firestore
+from google.oauth2 import service_account
 
 CRED_PATH = "py/serviceAccountKey.json"
 STORAGE_BUCKET = "jurnalistik-skenfour-82664.firebasestorage.app"
+DATABASE_ID = "default"
 
 if not firebase_admin._apps:
     cred = credentials.Certificate(CRED_PATH)
@@ -10,7 +13,12 @@ if not firebase_admin._apps:
         "storageBucket": STORAGE_BUCKET
     })
 
-db = firestore.client()
+gcp_creds = service_account.Credentials.from_service_account_file(CRED_PATH)
+db = firestore.Client(
+    project="jurnalistik-skenfour-82664",
+    database=DATABASE_ID,
+    credentials=gcp_creds,
+)
 bucket = storage.bucket()
 
 COLLECTIONS = {
