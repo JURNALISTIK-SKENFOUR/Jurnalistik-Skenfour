@@ -9,8 +9,8 @@ import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase
 export async function loginUser(email, password) {
   const cred = await signInWithEmailAndPassword(auth, email, password);
   const uid = cred?.user?.uid || auth.currentUser?.uid;
-  if (!uid) {
-    throw new Error("UID akun tidak ditemukan setelah login.");
+  if (!db || !uid) {
+    throw new Error("Instans Firestore atau UID akun belum siap.");
   }
   const snap = await getDoc(doc(db, COLLECTIONS.users, uid));
   if (!snap.exists()) {
@@ -26,7 +26,7 @@ export async function logoutUser() {
 export function observeAuth(callback) {
   return onAuthStateChanged(auth, async (user) => {
     const uid = user?.uid || auth.currentUser?.uid;
-    if (!uid) {
+    if (!db || !uid) {
       callback(null);
       return;
     }
