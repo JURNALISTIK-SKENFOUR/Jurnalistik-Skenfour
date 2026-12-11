@@ -2,17 +2,21 @@ import { auth, db, COLLECTIONS } from "./firebase.js";
 import {
   signInWithEmailAndPassword,
   signOut,
-  onAuthStateChanged
+  onAuthStateChanged,
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 export async function loginUser(email, password) {
   const cred = await signInWithEmailAndPassword(auth, email, password);
-  const snap = await getDoc(doc(db, COLLECTIONS.USERS, cred.user.uid));
+  const uid = cred?.user?.uid || auth.currentUser?.uid;
+  if (!uid) {
+    throw new Error("UID akun tidak ditemukan setelah login.");
+  }
+  const snap = await getDoc(doc(db, COLLECTIONS.USERS, uid));
   if (!snap.exists()) {
     throw new Error("Role akun belum terdaftar pada koleksi users di Firestore.");
   }
-  return { uid: cred.user.uid, email: cred.user.email, ...snap.data() };
+  return { uid, email: cred.user.email, ...snap.data() };
 }
 
 export async function logoutUser() {
@@ -21,8 +25,12 @@ export async function logoutUser() {
 
 export function observeAuth(callback) {
   return onAuthStateChanged(auth, async (user) => {
-    if (!user) return callback(null);
-    const snap = await getDoc(doc(db, COLLECTIONS.USERS, user.uid));
-    callback(snap.exists() ? { uid: user.uid, email: user.email, ...snap.data() } : null);
+    const uid = user?.uid || auth.currentUser?.uid;
+    if (!uid) {
+      callback(null);
+      return;
+    }
+    const snap = await getDoc(doc(db, COLLECTIONS.USERS, uid));
+    callback(snap.exists() ? { uid, email: user.email, ...snap.data() } : null);
   });
 }
