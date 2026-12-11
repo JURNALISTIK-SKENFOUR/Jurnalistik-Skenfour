@@ -6,41 +6,48 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function userDoc() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    function hasUserDoc() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
     }
 
-    function hasRole(role) {
-      return isSignedIn()
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && userDoc().role == role;
+    function userRoleLower() {
+      return hasUserDoc()
+        ? (
+            ("role" in get(/databases/$(database)/documents/users/$(request.auth.uid)).data
+              ? string(get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role).lower()
+              : (
+                  "Role" in get(/databases/$(database)/documents/users/$(request.auth.uid)).data
+                    ? string(get(/databases/$(database)/documents/users/$(request.auth.uid)).data.Role).lower()
+                    : ""
+                )
+            )
+          )
+        : "";
     }
 
     function isAdmin() {
-      return hasRole('admin');
+      return userRoleLower() == "admin";
     }
 
     function isEditor() {
-      return hasRole('editor') || isAdmin();
+      return userRoleLower() == "editor" || isAdmin();
     }
 
     function isMember() {
-      return hasRole('anggota') || isEditor();
+      return userRoleLower() == "anggota" || isEditor();
     }
 
-    // Profil pengguna: hanya pemilik akun atau admin yang membaca; hanya admin yang mengubah role/status
     match /users/{userId} {
       allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
       allow create, update, delete: if isAdmin();
     }
 
-    // Data anggota redaksi
     match /members/{memberId} {
       allow read: if isMember();
       allow create, update, delete: if isAdmin();
     }
 
-    // Konten publik: berita, galeri, foto, arsip drive, pengumuman
     match /news/{docId} {
       allow read: if true;
       allow create, update: if isEditor();
@@ -71,7 +78,6 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Jadwal & penugasan internal
     match /schedules/{docId} {
       allow read: if isMember();
       allow create, update: if isEditor();
@@ -84,7 +90,6 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Open Recruitment: publik boleh mendaftar (create), hanya admin/editor yang membaca & memproses
     match /recruitment/{docId} {
       allow create: if request.resource.data.full_name is string
         && request.resource.data.division is string;
