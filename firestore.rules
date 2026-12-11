@@ -1,0 +1,95 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function hasRole(role) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && userDoc().role == role;
+    }
+
+    function isAdmin() {
+      return hasRole('admin');
+    }
+
+    function isEditor() {
+      return hasRole('editor') || isAdmin();
+    }
+
+    function isMember() {
+      return hasRole('anggota') || isEditor();
+    }
+
+    // Profil pengguna: hanya pemilik akun atau admin yang membaca; hanya admin yang mengubah role/status
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Data anggota redaksi
+    match /members/{memberId} {
+      allow read: if isMember();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Konten publik: berita, galeri, foto, arsip drive, pengumuman
+    match /news/{docId} {
+      allow read: if true;
+      allow create, update: if isEditor();
+      allow delete: if isAdmin();
+    }
+
+    match /galleries/{docId} {
+      allow read: if true;
+      allow create, update: if isEditor();
+      allow delete: if isAdmin();
+    }
+
+    match /photos/{docId} {
+      allow read: if true;
+      allow create, update: if isEditor();
+      allow delete: if isAdmin();
+    }
+
+    match /drive_links/{docId} {
+      allow read: if true;
+      allow create, update: if isEditor();
+      allow delete: if isAdmin();
+    }
+
+    match /announcements/{docId} {
+      allow read: if true;
+      allow create, update: if isEditor();
+      allow delete: if isAdmin();
+    }
+
+    // Jadwal & penugasan internal
+    match /schedules/{docId} {
+      allow read: if isMember();
+      allow create, update: if isEditor();
+      allow delete: if isAdmin();
+    }
+
+    match /assignments/{docId} {
+      allow read: if isMember();
+      allow create, update: if isEditor();
+      allow delete: if isAdmin();
+    }
+
+    // Open Recruitment: publik boleh mendaftar (create), hanya admin/editor yang membaca & memproses
+    match /recruitment/{docId} {
+      allow create: if request.resource.data.full_name is string
+        && request.resource.data.division is string;
+      allow read, update: if isEditor();
+      allow delete: if isAdmin();
+    }
+  }
+}
