@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jurnalistik Skenfour — SMKN 4 Palangkaraya</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-wrap">
+      <a href="#beranda" class="brand">
+        <span class="brand-badge">JS</span>
+        <div>
+          <strong>Jurnalistik Skenfour</strong>
+          <small>SMKN 4 Palangkaraya</small>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a>
+        <a href="#berita">Berita</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#drive">Arsip Drive</a>
+        <a href="#recruitment">Open Recruitment</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#kontak">Kontak</a>
+        <a href="#portal" class="btn-nav">Portal Internal</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="beranda" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">PORTAL JURNALISTIK SEKOLAH</span>
+        <h1>Merekam Cerita, Mengabadikan Sejarah.</h1>
+        <p>Pusat publikasi berita, dokumentasi foto dan video, arsip digital, rekrutmen anggota, serta manajemen internal Jurnalistik Skenfour SMKN 4 Palangkaraya.</p>
+        <div class="hero-actions">
+          <a href="#berita" class="btn btn-red">Baca Berita Terbaru</a>
+          <a href="#recruitment" class="btn btn-outline">Daftar Open Recruitment</a>
+        </div>
+      </div>
+      <div class="stats-card">
+        <div class="stat-item"><strong id="statNews">0</strong><span>Berita Terbit</span></div>
+        <div class="stat-item"><strong id="statGallery">0</strong><span>Galeri & Foto</span></div>
+        <div class="stat-item"><strong id="statDrive">0</strong><span>Arsip Drive</span></div>
+        <div class="stat-item"><strong>6</strong><span>Divisi Aktif</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <section id="berita" class="section">
+      <div class="section-head">
+        <h2>Berita & Artikel</h2>
+        <div class="filter-bar">
+          <input type="search" id="searchNews" placeholder="Cari berita..." />
+          <select id="filterCategory">
+            <option value="Semua">Semua Kategori</option>
+            <option value="Sekolah">Kegiatan Sekolah</option>
+            <option value="Jurnalistik">Jurnalistik Skenfour</option>
+            <option value="Opini">Opini</option>
+            <option value="Lomba">Prestasi & Lomba</option>
+          </select>
+        </div>
+      </div>
+      <div id="newsList" class="grid-3"></div>
+    </section>
+
+    <section id="galeri" class="section">
+      <div class="section-head">
+        <h2>Galeri Dokumentasi</h2>
+        <select id="filterGallery">
+          <option value="Semua">Semua Kategori Galeri</option>
+          <option value="Kegiatan sekolah">Kegiatan sekolah</option>
+          <option value="Kegiatan Jurnalistik Skenfour">Kegiatan Jurnalistik Skenfour</option>
+          <option value="Perayaan hari besar">Perayaan hari besar</option>
+          <option value="Dokumentasi ekstrakurikuler">Dokumentasi ekstrakurikuler</option>
+          <option value="Kegiatan lomba">Kegiatan lomba</option>
+          <option value="Behind the Scenes">Behind the Scenes</option>
+          <option value="Foto anggota">Foto anggota</option>
+        </select>
+      </div>
+      <div id="galleryList" class="grid-3"></div>
+    </section>
+
+    <section id="drive" class="section">
+      <div class="section-head">
+        <h2>Arsip Google Drive</h2>
+      </div>
+      <div id="driveList" class="grid-3"></div>
+    </section>
+
+    <section id="recruitment" class="section card-box">
+      <h2>Open Recruitment Anggota Baru</h2>
+      <p>Divisi: Reporter, Fotografi, Videografi, Desain Grafis, Video Editor, Social Media Management.</p>
+      <form id="recruitmentForm" class="form-grid">
+        <input type="text" name="nama" placeholder="Nama Lengkap" required />
+        <input type="text" name="kelas" placeholder="Kelas / Jurusan (cth: XI TKJ 1)" required />
+        <input type="tel" name="wa" placeholder="Nomor WhatsApp" required />
+        <select name="divisi" required>
+          <option value="">Pilih Divisi</option>
+          <option>Reporter</option>
+          <option>Fotografi</option>
+          <option>Videografi</option>
+          <option>Desain Grafis</option>
+          <option>Video Editor</option>
+          <option>Social Media Management</option>
+        </select>
+        <input type="file" name="portfolio" accept=".pdf,image/jpeg,image/png" />
+        <textarea name="alasan" rows="3" placeholder="Alasan bergabung & pengalaman singkat" required></textarea>
+        <button type="submit" class="btn btn-red">Kirim Pendaftaran</button>
+      </form>
+      <p id="recruitmentStatus" class="status-msg"></p>
+    </section>
+
+    <section id="tentang" class="section grid-2">
+      <div class="card-box">
+        <h2>Tentang Jurnalistik Skenfour</h2>
+        <p>Wadah pengembangan literasi, reportase, fotografi, videografi, desain grafis, penyuntingan video, dan pengelolaan media sosial siswa di SMKN 4 Palangkaraya.</p>
+        <h3>Visi & Misi</h3>
+        <p>Menyajikan informasi sekolah yang akurat, berimbang, kreatif, dan mendokumentasikan setiap jejak kegiatan siswa.</p>
+      </div>
+      <div id="kontak" class="card-box">
+        <h2>Kontak & Sekretariat</h2>
+        <p><strong>Lokasi:</strong> SMKN 4 Palangkaraya, Kalimantan Tengah</p>
+        <p><strong>Email Redaksi:</strong> redaksi@jurnalistik-skenfour.sch.id</p>
+        <p><strong>Media Sosial:</strong> Instagram / YouTube / TikTok Jurnalistik Skenfour</p>
+      </div>
+    </section>
+
+    <section id="portal" class="section card-box">
+      <h2>Portal Internal & Dashboard</h2>
+      <div id="authBox">
+        <form id="loginForm" class="inline-form">
+          <input type="email" id="loginEmail" placeholder="Email akun" required />
+          <input type="password" id="loginPassword" placeholder="Password" required />
+          <button type="submit" class="btn btn-navy">Login</button>
+        </form>
+      </div>
+
+      <div id="dashboardPanel" class="hidden">
+        <div class="dash-header">
+          <div>
+            <strong id="userBadge"></strong>
+            <span id="roleBadge" class="badge-red"></span>
+          </div>
+          <button id="logoutBtn" class="btn btn-outline-dark">Logout</button>
+        </div>
+
+        <div id="editorAdminTools" class="hidden card-sub">
+          <h3>Publikasi Berita Baru (Admin / Editor)</h3>
+          <form id="newsForm" class="form-grid">
+            <input type="text" name="judul" placeholder="Judul berita" required />
+            <select name="kategori" required>
+              <option value="Sekolah">Kegiatan Sekolah</option>
+              <option value="Jurnalistik">Jurnalistik Skenfour</option>
+              <option value="Opini">Opini</option>
+              <option value="Lomba">Prestasi & Lomba</option>
+            </select>
+            <select name="status">
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+            <input type="file" name="foto" accept="image/jpeg,image/png,image/webp" />
+            <textarea name="ringkasan" rows="2" placeholder="Ringkasan berita" required></textarea>
+            <textarea name="konten" rows="4" placeholder="Isi lengkap berita" required></textarea>
+            <button type="submit" class="btn btn-red">Simpan Berita</button>
+          </form>
+        </div>
+
+        <div id="adminOnlyTools" class="hidden card-sub">
+          <h3>Data Pendaftar Open Recruitment (Admin)</h3>
+          <div id="recruitmentList" class="stack-list"></div>
+          <h3>Tambah Arsip Google Drive (Admin)</h3>
+          <form id="driveForm" class="inline-form">
+            <input type="text" name="judul" placeholder="Nama folder / arsip (cth: Arsip 2026)" required />
+            <input type="url" name="url" placeholder="https://drive.google.com/..." required />
+            <button type="submit" class="btn btn-navy">Simpan Link</button>
+          </form>
+        </div>
+
+        <div class="card-sub">
+          <h3>Jadwal Liputan, Tugas & Pengumuman Internal</h3>
+          <div id="internalFeeds" class="grid-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>Jurnalistik Skenfour</strong> — Merekam Cerita, Mengabadikan Sejarah. SMKN 4 Palangkaraya.
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+    function isAdmin() {
+      return isSignedIn() && userRole() == "Admin";
+    }
+    function isEditorOrAdmin() {
+      return isSignedIn() && (userRole() == "Admin" || userRole() == "Editor");
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow write: if isAdmin();
+    }
+    match /members/{memberId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /news/{newsId} {
+      allow read: if resource.data.status == "published" || isSignedIn();
+      allow write: if isEditorOrAdmin();
+    }
+    match /galleries/{galleryId} {
+      allow read: if true;
+      allow create: if isSignedIn();
+      allow update, delete: if isEditorOrAdmin();
+    }
+    match /photos/{photoId} {
+      allow read: if true;
+      allow create: if isSignedIn();
+      allow update, delete: if isEditorOrAdmin();
+    }
+    match /drive_links/{linkId} {
+      allow read: if true;
+      allow write: if isEditorOrAdmin();
+    }
+    match /recruitment/{regId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+    match /schedules/{scheduleId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+    match /assignments/{assignId} {
+      allow read: if isSignedIn();
+      allow write: if isEditorOrAdmin();
+    }
+    match /announcements/{annId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+  }
+}
