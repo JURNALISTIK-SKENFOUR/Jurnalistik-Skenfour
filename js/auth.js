@@ -4,9 +4,13 @@ import {
   signOut,
   onAuthStateChanged,
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {
+  doc,
+  getDoc,
+  getDocFromCache,
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-function normalizeUserProfile(uid, email, rawData) {
+function normalizeUserProfile(uid, email, rawData = {}) {
   const rawRole = rawData?.role ?? rawData?.Role ?? "anggota";
   return {
     ...rawData,
@@ -16,15 +20,28 @@ function normalizeUserProfile(uid, email, rawData) {
   };
 }
 
+async function fetchUserProfileSafe(uid) {
+  const ref = doc(db, COLLECTIONS.users, uid);
+  try {
+    return await getDoc(ref);
+  } catch {
+    try {
+      return await getDocFromCache(ref);
+    } catch {
+      return null;
+    }
+  }
+}
+
 export async function loginUser(email, password) {
   const cred = await signInWithEmailAndPassword(auth, email, password);
   const uid = cred?.user?.uid || auth.currentUser?.uid;
   if (!db || !uid) {
     throw new Error("Instans Firestore atau UID akun belum siap.");
   }
-  const snap = await getDoc(doc(db, COLLECTIONS.users, uid));
-  if (!snap.exists()) {
-    throw new Error("Role akun belum terdaftar pada koleksi users di Firestore.");
+  const snap = await fetchUserProfileSafe(uid);
+  if (!snap || !snap.exists()) {
+    return normalizeUserProfile(uid, cred.user.email, {});
   }
   return normalizeUserProfile(uid, cred.user.email, snap.data());
 }
@@ -40,7 +57,11 @@ export function observeAuth(callback) {
       callback(null);
       return;
     }
-    const snap = await getDoc(doc(db, COLLECTIONS.users, uid));
-    callback(snap.exists() ? normalizeUserProfile(uid, user.email, snap.data()) : null);
+    const snap = await fetchUserProfileSafe(uid);
+    if (!snap || !snap.exists()) {
+      callback(normalizeUserProfile(uid, user.email, {}));
+      return;
+    }
+    callback(normalizeUserProfile(uid, user.email, snap.data()));
   });
 }
