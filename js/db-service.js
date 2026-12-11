@@ -1,4 +1,4 @@
-import { db, storage, COLLECTIONS } from "./firebase.js";
+import { db, COLLECTIONS } from "./firebase.js";
 import {
   collection,
   addDoc,
@@ -28,7 +28,7 @@ export function validateFile(file, allowedTypes, maxMB = 5) {
 
 export async function uploadFile(file, folder) {
   const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-  const storageRef = ref(storage, `${folder}/${safeName}`);
+  const storageRef = ref(`${folder}/${safeName}`);
   await uploadBytes(storageRef, file);
   return await getDownloadURL(storageRef);
 }
