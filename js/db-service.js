@@ -10,11 +10,6 @@ import {
   orderBy,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import {
-  ref,
-  uploadBytes,
-  getDownloadURL
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
 export function validateFile(file, allowedTypes, maxMB = 5) {
   if (!file) return;
@@ -27,10 +22,10 @@ export function validateFile(file, allowedTypes, maxMB = 5) {
 }
 
 export async function uploadFile(file, folder) {
-  const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-  const storageRef = ref(`${folder}/${safeName}`);
-  await uploadBytes(storageRef, file);
-  return await getDownloadURL(storageRef);
+  if (!file) return "";
+  throw new Error(
+    `Unggah file langsung ke Firebase Storage dinonaktifkan (tanpa Blaze). Masukkan tautan eksternal (Google Drive / URL) untuk folder "${folder}".`
+  );
 }
 
 export async function getCollectionDocs(colName) {
